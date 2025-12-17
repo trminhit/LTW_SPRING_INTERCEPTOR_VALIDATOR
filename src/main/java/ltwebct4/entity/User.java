@@ -17,13 +17,16 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true) 
+    private String username;
     private String fullName;
     private String email;
     private String password;
     private String phone;
+    
+    private String role;
 
-    // Many-to-Many với Category
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(cascade = CascadeType.MERGE) 
     @JoinTable(
         name = "user_category",
         joinColumns = @JoinColumn(name = "user_id"),

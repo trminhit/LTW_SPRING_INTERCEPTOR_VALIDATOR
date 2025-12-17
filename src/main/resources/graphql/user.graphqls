@@ -1,18 +1,22 @@
 # INPUT
 input UserInput {
+	username: String!
     fullName: String!
     email: String!
     password: String!
     phone: String
     categoryIds: [ID!]
+    role: String
 }
 
 # TYPE
 type User {
     id: ID!
+    username: String
     fullName: String!
     email: String!
     phone: String
+    role: String 
     # fields "categories" và "products" sẽ được resolve tự động
     categories: [Category] 
     products: [Product]

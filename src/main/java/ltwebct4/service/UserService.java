@@ -43,6 +43,7 @@ public class UserService {
     @Transactional
     public User createUser(UserInput input) {
         User user = new User();
+        user.setUsername(input.getUsername());
         user.setFullName(input.getFullName());
         user.setEmail(input.getEmail());
         user.setPassword(input.getPassword()); // Cần mã hóa trong thực tế
@@ -57,6 +58,7 @@ public class UserService {
     @Transactional
     public User updateUser(Long id, UserInput input) {
         return userRepository.findById(id).map(user -> {
+        	user.setUsername(input.getUsername());
             user.setFullName(input.getFullName());
             user.setEmail(input.getEmail());
             user.setPhone(input.getPhone());
